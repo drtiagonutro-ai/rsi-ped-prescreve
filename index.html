@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculadora de Sequência Rápida Ped Prescreve</title>
+
+<style>
+:root{
+--navy:#082858;
+--blue:#004898;
+--blue2:#0088D0;
+--ice:#E8F0F8;
+--green:#108838;
+--red:#D81800;
+--muted: rgba(8,40,88,0.62);
+--card:#ffffff;
+--shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+background:linear-gradient(180deg,var(--ice),#fff);
+color:var(--navy);
+}
+
+header{
+position:sticky;
+top:0;
+background:#fff;
+padding:14px;
+border-bottom:1px solid rgba(0,0,0,.1);
+z-index:10;
+}
+
+h1{ margin:0; font-size:16px; font-weight:900; }
+
+.badge{
+display:inline-block;
+margin-top:6px;
+padding:4px 10px;
+border-radius:20px;
+background:rgba(0,136,208,.12);
+color:var(--blue);
+font-weight:800;
+font-size:12px;
+}
+
+main{
+padding:14px;
+padding-bottom:110px;
+max-width:980px;
+margin:auto;
+}
+
+.card{
+background:var(--card);
+border-radius:14px;
+padding:14px;
+margin-bottom:14px;
+box-shadow: var(--shadow);
+}
+
+.section-title{
+font-weight:950;
+margin-bottom:10px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.kpi{
+display:inline-flex;
+align-items:center;
+gap:8px;
+font-size:12px;
+font-weight:900;
+padding:6px 10px;
+border-radius:999px;
+border:1px solid rgba(0,72,152,0.14);
+background: rgba(232,240,248,0.7);
+color: rgba(8,40,88,0.82);
+}
+
+label{
+font-size:12px;
+font-weight:850;
+display:block;
+margin-bottom:6px;
+}
+
+input, select, textarea{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:14px;
+background:#fff;
+}
+
+textarea{
+min-height: 220px;
+resize: vertical;
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+font-size: 12px;
+line-height: 1.4;
+}
+
+.row{ display:grid; grid-template-columns: 1fr; gap:10px; }
+@media (min-width:720px){
+.row.two{ grid-template-columns: 1fr 1fr; }
+.row.three{ grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.smallmuted{ font-size:12px; color:var(--muted); font-weight:800; }
+
+.drug{
+border-top:1px solid #eee;
+padding-top:10px;
+margin-top:10px;
+}
+
+.drug strong{
+display:block;
+margin-bottom:4px;
+}
+
+.result{
+margin-top:8px;
+font-weight:950;
+font-size:18px;
+}
+
+.result span{ display:inline-block; margin-right:8px; }
+
+.admin{
+margin-top:6px;
+padding:8px 10px;
+border-radius:12px;
+background: rgba(0,136,208,0.07);
+border: 1px solid rgba(0,136,208,0.12);
+font-size:12px;
+font-weight:850;
+color: rgba(8,40,88,0.78);
+}
+
+.note{
+font-size:12px;
+margin-top:6px;
+color:#555;
+font-weight:750;
+}
+
+.alert{
+margin-top:6px;
+padding:8px 10px;
+background:rgba(216,24,0,.08);
+border-left:4px solid var(--red);
+border-radius:10px;
+font-size:12px;
+font-weight:950;
+}
+
+hr.sep{
+border:none;
+border-top:1px dashed rgba(0,72,152,0.18);
+margin:10px 0 0 0;
+}
+
+footer{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+border-top:1px solid #ccc;
+padding:10px;
+z-index: 20;
+}
+
+.footer-inner{
+max-width:980px;
+margin:auto;
+display:grid;
+grid-template-columns: 1fr;
+gap:10px;
+}
+@media (min-width:720px){
+.footer-inner{ grid-template-columns: 1fr 1fr; }
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,var(--blue),var(--blue2));
+color:#fff;
+font-size:15px;
+font-weight:950;
+cursor:pointer;
+}
+button.secondary{
+background:#fff;
+color: var(--navy);
+border: 1px solid rgba(0,72,152,0.22);
+}
+button:active{ transform: scale(0.99); }
+
+/* Modal */
+.modal-backdrop{
+position:fixed;
+inset:0;
+background: rgba(0,0,0,0.35);
+display:none;
+align-items:center;
+justify-content:center;
+padding: 14px;
+z-index: 50;
+}
+.modal{
+width: min(920px, 100%);
+background: #fff;
+border-radius: 16px;
+box-shadow: 0 18px 60px rgba(0,0,0,0.25);
+border: 1px solid rgba(0,72,152,0.12);
+overflow:hidden;
+}
+.modal-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding: 12px 14px;
+border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.modal-title{
+font-weight: 950;
+font-size: 14px;
+color: var(--navy);
+}
+.modal-actions{ display:flex; gap: 8px; }
+.modal-actions button{
+width:auto;
+padding: 10px 12px;
+border-radius: 12px;
+font-size: 13px;
+}
+.modal-body{ padding: 12px 14px 14px 14px; }
+
+.toast{
+display:none;
+margin-top: 10px;
+padding: 10px 12px;
+border-radius: 12px;
+font-weight: 900;
+font-size: 12px;
+background: rgba(16,136,56,0.10);
+border: 1px solid rgba(16,136,56,0.18);
+color: var(--green);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Calculadora de Sequência Rápida Ped Prescreve</h1>
+<div class="badge">Protocolo Conservador • Atropina (min 0,1 / máx 0,5 mg) • Etomidato (teto 20 mg)</div>
+</header>
+
+<main>
+
+<div class="card">
+<div class="section-title">
+<span>Dados do paciente</span>
+<span class="kpi">Arredondamento: 0,01 mL</span>
+</div>
+
+<div class="row two">
+<div>
+<label>Peso (kg) *</label>
+<input type="number" id="peso" placeholder="Ex: 18" inputmode="decimal" />
+</div>
+<div>
+<label>Idade (anos)</label>
+<input type="number" id="idade" placeholder="Ex: 2" inputmode="decimal" />
+</div>
+</div>
+
+<div class="smallmuted" style="margin-top:10px">
+Apoio de cálculo. Confirmar protocolo local e julgamento clínico. Volumes muito pequenos: preferir diluição para precisão.
+</div>
+</div>
+
+<!-- PRÉ-MED -->
+<div class="card">
+<div class="section-title">
+<span>Pré-medicação</span>
+<span class="smallmuted">dose → mg/mcg e mL</span>
+</div>
+
+<div class="drug">
+<strong>Atropina</strong>
+<div class="smallmuted">Dose: 0,02 mg/kg • mínimo 0,1 mg • máximo 0,5 mg (conservador)</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Concentração</label>
+<select id="atropinaConc">
+<option value="0.25">0,25 mg/mL</option>
+<option value="0.5">0,5 mg/mL</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="atropinaVial">
+<option value="1">1 mL</option>
+<option value="2">2 mL</option>
+</select>
+</div>
+<div>
+<label>Exibir</label>
+<select id="atropinaMode">
+<option value="both">mg + mL</option>
+<option value="mg">apenas mg</option>
+<option value="ml">apenas mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="atropina">—</div>
+<div class="admin">
+Administração: IV/IO em <b>bólus lento</b> conforme protocolo. Se volume muito pequeno, considerar diluição para precisão.
+</div>
+<div class="note" id="atropinaDil"></div>
+</div>
+
+<div class="drug">
+<strong>Lidocaína 2% (20 mg/mL)</strong>
+<div class="smallmuted">Dose: 1–1,5 mg/kg • teto 100 mg</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Dose alvo</label>
+<select id="lidDose">
+<option value="1.0">1,0 mg/kg</option>
+<option value="1.25">1,25 mg/kg</option>
+<option value="1.5" selected>1,5 mg/kg</option>
+</select>
+</div>
+<div>
+<label>Concentração</label>
+<select id="lidConc">
+<option value="20" selected>20 mg/mL (2%)</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="lidVial">
+<option value="5">5 mL</option>
+<option value="20">20 mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="lidocaina">—</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b> (titular conforme protocolo). Se volume muito pequeno, considerar diluição para facilitar aferição.
+</div>
+<div class="note" id="lidDil"></div>
+</div>
+
+<div class="drug">
+<strong>Fentanil</strong>
+<div class="smallmuted">Dose: 1 mcg/kg • lento 3–5 min • teto 100 mcg</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Concentração</label>
+<select id="fentConc">
+<option value="50" selected>50 mcg/mL</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="fentVial">
+<option value="2">2 mL</option>
+<option value="5">5 mL</option>
+<option value="10">10 mL</option>
+</select>
+</div>
+<div>
+<label>Tempo</label>
+<select id="fentTempo">
+<option value="3-5" selected>3–5 minutos</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="fentanil">—</div>
+<div class="alert">Administrar lentamente — risco de rigidez torácica com bolus rápido.</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b> ao longo de <b>3–5 min</b>. Se volume pequeno, considerar diluição conforme protocolo local.
+</div>
+<div class="note" id="fentDil"></div>
+</div>
+</div>
+
+<!-- SEDAÇÃO -->
+<div class="card">
+<div class="section-title">
+<span>Sedação / Indução</span>
+<span class="smallmuted">dose → mg e mL</span>
+</div>
+
+<!-- ✅ MIDAZOLAM COMPLETO -->
+<div class="drug">
+<strong>Midazolam</strong>
+<div class="smallmuted">Dose: 0,1–0,3 mg/kg • teto 5 mg</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Dose alvo</label>
+<select id="midDose">
+<option value="0.1">0,1 mg/kg</option>
+<option value="0.2" selected>0,2 mg/kg</option>
+<option value="0.3">0,3 mg/kg</option>
+</select>
+</div>
+<div>
+<label>Apresentação (concentração)</label>
+<select id="midConc">
+<option value="1">5 mg/5 mL (1 mg/mL)</option>
+<option value="5" selected>15 mg/3 mL (5 mg/mL)</option>
+<option value="5b">25 mg/5 mL (5 mg/mL)</option>
+<option value="5c">50 mg/10 mL (5 mg/mL)</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="midVial">
+<option value="5-5">5 mL (5 mg/5 mL)</option>
+<option value="3-15" selected>3 mL (15 mg/3 mL)</option>
+<option value="5-25">5 mL (25 mg/5 mL)</option>
+<option value="10-50">10 mL (50 mg/10 mL)</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="midazolam">—</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b> e titular conforme resposta. Se volume muito pequeno, diluir para facilitar precisão.
+</div>
+<div class="note" id="midDil"></div>
+</div>
+
+<hr class="sep" />
+
+<div class="drug">
+<strong>Propofol (10 mg/mL)</strong>
+<div class="smallmuted">Dose: 1–1,5 mg/kg • atenção a hipotensão (sem teto rígido aqui)</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Dose alvo</label>
+<select id="propoDose">
+<option value="1.0">1,0 mg/kg</option>
+<option value="1.5" selected>1,5 mg/kg</option>
+</select>
+</div>
+<div>
+<label>Concentração</label>
+<select id="propoConc">
+<option value="10" selected>10 mg/mL</option>
+</select>
+</div>
+<div>
+<label>Frasco (informativo)</label>
+<select id="propoVial">
+<option value="20">20 mL</option>
+<option value="50">50 mL</option>
+<option value="100">100 mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="propofol">—</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b> (titular). Se volume pequeno, considerar diluição para precisão. Atenção a hipotensão (avaliar cenário hemodinâmico).
+</div>
+<div class="note" id="propoDil"></div>
+</div>
+
+<hr class="sep" />
+
+<div class="drug">
+<strong>Etomidato (2 mg/mL)</strong>
+<div class="smallmuted">Dose: 0,3 mg/kg • teto 20 mg (conservador)</div>
+
+<div class="row two" style="margin-top:8px">
+<div>
+<label>Concentração</label>
+<select id="etoConc">
+<option value="2" selected>2 mg/mL</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="etoVial">
+<option value="10" selected>10 mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="etomidato">—</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b> conforme protocolo. Se volume muito pequeno, considerar diluição para precisão.
+</div>
+<div class="note" id="etoDil"></div>
+</div>
+
+<hr class="sep" />
+
+<div class="drug">
+<strong>Cetamina (50 mg/mL)</strong>
+<div class="smallmuted">Dose: 1–2 mg/kg • teto 100 mg</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Dose alvo</label>
+<select id="ketDose">
+<option value="1.0">1 mg/kg</option>
+<option value="1.5" selected>1,5 mg/kg</option>
+<option value="2.0">2 mg/kg</option>
+</select>
+</div>
+<div>
+<label>Concentração</label>
+<select id="ketConc">
+<option value="50" selected>50 mg/mL</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="ketVial">
+<option value="10" selected>10 mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="cetamina">—</div>
+<div class="admin">
+Administração: IV em <b>bólus lento</b>. Se volume muito pequeno, considerar diluição conforme protocolo local.
+</div>
+<div class="note" id="ketDil"></div>
+</div>
+</div>
+
+<!-- BLOQUEIO -->
+<div class="card">
+<div class="section-title">
+<span>Bloqueio Neuromuscular</span>
+<span class="smallmuted">dose → mg e mL (quando aplicável)</span>
+</div>
+
+<div class="drug">
+<strong>Succinilcolina (pó)</strong>
+<div class="smallmuted">≤2a: 2 mg/kg • &gt;2a: 1–1,5 mg/kg • teto 150 mg</div>
+
+<div class="row three" style="margin-top:8px">
+<div>
+<label>Regra por idade</label>
+<select id="suxDoseMode">
+<option value="auto" selected>Automático por idade</option>
+<option value="gt15">Forçar 1,5 mg/kg (&gt;2a)</option>
+<option value="gt10">Forçar 1,0 mg/kg (&gt;2a)</option>
+<option value="lte2">Forçar 2,0 mg/kg (≤2a)</option>
+</select>
+</div>
+<div>
+<label>Concentração pós-reconstituição</label>
+<select id="suxConcSelect">
+<option value="" selected>Não informar (mostrar só mg)</option>
+<option value="20">20 mg/mL (ex.: 100 mg em 5 mL)</option>
+<option value="10">10 mg/mL</option>
+<option value="5">5 mg/mL</option>
+<option value="custom">Personalizar…</option>
+</select>
+</div>
+<div>
+<label>Personalizada (mg/mL)</label>
+<input type="number" id="suxConcCustom" placeholder="Ex.: 20" inputmode="decimal" disabled />
+</div>
+</div>
+
+<div class="result" id="sux">—</div>
+<div class="admin">
+Administração: IV após sedativo conforme protocolo RSI. Para mL, informe a concentração final da reconstituição.
+</div>
+<div class="note" id="suxDil"></div>
+</div>
+
+<div class="drug">
+<strong>Rocurônio (10 mg/mL)</strong>
+<div class="smallmuted">Dose: 1 mg/kg • teto 100 mg</div>
+
+<div class="row two" style="margin-top:8px">
+<div>
+<label>Concentração</label>
+<select id="rocuConc">
+<option value="10" selected>10 mg/mL</option>
+</select>
+</div>
+<div>
+<label>Ampola (informativo)</label>
+<select id="rocuVial">
+<option value="5" selected>5 mL</option>
+</select>
+</div>
+</div>
+
+<div class="result" id="rocu">—</div>
+<div class="admin">
+Administração: IV após sedativo conforme protocolo RSI. Se volume muito pequeno, considerar diluição para precisão.
+</div>
+<div class="note" id="rocuDil"></div>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+<div class="footer-inner">
+<button onclick="calcular()">Calcular doses + volumes (mL)</button>
+<button class="secondary" onclick="gerarResumo()">📋 Gerar Resumo RSI (copiável)</button>
+</div>
+</footer>
+
+<!-- MODAL RESUMO -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalIfBackdrop(event)">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-header">
+<div class="modal-title" id="modalTitle">Resumo RSI — Copiar</div>
+<div class="modal-actions">
+<button class="secondary" onclick="copiarResumo()">Copiar</button>
+<button class="secondary" onclick="fecharModal()">Fechar</button>
+</div>
+</div>
+<div class="modal-body">
+<textarea id="resumoText" readonly></textarea>
+<div class="toast" id="toastOk">✅ Copiado para a área de transferência</div>
+<div class="smallmuted" style="margin-top:8px">
+Dica iPhone: se “Copiar” falhar por permissão do navegador, selecione o texto e copie manualmente.
+</div>
+</div>
+</div>
+</div>
+
+<script>
+/* ========= Utils ========= */
+function roundToStep(value, step){
+if (!isFinite(value)) return NaN;
+return Math.round(value / step) * step;
+}
+function fmt(num, decimals=2){
+if (!isFinite(num)) return "—";
+return num.toFixed(decimals).replace(".", ",");
+}
+function getNum(id){
+const v = parseFloat(document.getElementById(id).value);
+return (isFinite(v) ? v : NaN);
+}
+function dilutionHint(volumeMl){
+if (!isFinite(volumeMl)) return "";
+if (volumeMl < 0.10) return "Volume muito pequeno (<0,10 mL). Considere diluição 1:10 com SF 0,9% (ou protocolo local) para precisão.";
+if (volumeMl < 0.20) return "Volume pequeno (<0,20 mL). Pode ser útil diluir para facilitar aferição, conforme protocolo local.";
+return "";
+}
+function renderResult(elId, parts){
+document.getElementById(elId).innerHTML = parts.filter(Boolean).join(" ");
+}
+function safeText(s){ return (s ?? "").toString().trim(); }
+
+/* ========= State ========= */
+const last = {
+calculated: false,
+patient: { pesoKg: null, idadeAnos: null },
+drugs: {}
+};
+
+/* ========= Calc ========= */
+function calcular(){
+const peso = getNum("peso");
+const idade = getNum("idade");
+const step = 0.01;
+
+if(!isFinite(peso) || peso<=0){
+alert("Informe o peso (kg).");
+return;
+}
+
+last.calculated = true;
+last.patient.pesoKg = peso;
+last.patient.idadeAnos = (isFinite(idade) ? idade : null);
+
+// ATROPINA
+const atropConc = getNum("atropinaConc"); // mg/mL
+const atropVial = safeText(document.getElementById("atropinaVial").value) + " mL";
+const atropMode = safeText(document.getElementById("atropinaMode").value);
+
+let atropMg = peso * 0.02;
+atropMg = Math.max(0.1, Math.min(atropMg, 0.5));
+let atropMl = roundToStep(atropMg / atropConc, step);
+
+let atropParts = [];
+if (atropMode === "both" || atropMode === "mg") atropParts.push(`<span>${fmt(atropMg,2)} mg</span>`);
+if (atropMode === "both" || atropMode === "ml") atropParts.push(`<span>→ ${fmt(atropMl,2)} mL</span>`);
+atropParts.push(`<span class="smallmuted">(conc: ${String(atropConc).replace(".",",")} mg/mL • amp: ${atropVial})</span>`);
+renderResult("atropina", atropParts);
+document.getElementById("atropinaDil").innerText = dilutionHint(atropMl);
+
+last.drugs.atropina = { dose:`${fmt(atropMg,2)} mg`, vol:`${fmt(atropMl,2)} mL`, conc:`${String(atropConc).replace(".",",")} mg/mL`, vial:atropVial,
+admin:"IV/IO bólus lento; considerar diluição se volume pequeno." };
+
+// LIDOCAÍNA
+const lidDose = getNum("lidDose"); // mg/kg
+const lidConc = getNum("lidConc"); // mg/mL
+const lidVial = safeText(document.getElementById("lidVial").value) + " mL";
+
+let lidMg = Math.min(peso * lidDose, 100);
+let lidMl = roundToStep(lidMg / lidConc, step);
+
+renderResult("lidocaina", [
+`<span>${fmt(lidMg,1)} mg</span>`,
+`<span>→ ${fmt(lidMl,2)} mL</span>`,
+`<span class="smallmuted">(dose: ${String(lidDose).replace(".",",")} mg/kg • conc: ${String(lidConc).replace(".",",")} mg/mL • amp: ${lidVial})</span>`
+]);
+document.getElementById("lidDil").innerText = dilutionHint(lidMl);
+
+last.drugs.lidocaina = { dose:`${fmt(lidMg,1)} mg`, vol:`${fmt(lidMl,2)} mL`, conc:`${String(lidConc).replace(".",",")} mg/mL`, vial:lidVial,
+admin:`IV bólus lento; dose ${String(lidDose).replace(".",",")} mg/kg; considerar diluição se volume pequeno.` };
+
+// FENTANIL
+const fentConc = getNum("fentConc"); // mcg/mL
+const fentVial = safeText(document.getElementById("fentVial").value) + " mL";
+const fentTempo = "3–5 min";
+
+let fentMcg = Math.min(peso * 1.0, 100);
+let fentMl = roundToStep(fentMcg / fentConc, step);
+
+renderResult("fentanil", [
+`<span>${fmt(fentMcg,0)} mcg</span>`,
+`<span>→ ${fmt(fentMl,2)} mL</span>`,
+`<span class="smallmuted">(conc: ${String(fentConc).replace(".",",")} mcg/mL • amp: ${fentVial} • ${fentTempo})</span>`
+]);
+document.getElementById("fentDil").innerText = dilutionHint(fentMl);
+
+last.drugs.fentanil = { dose:`${fmt(fentMcg,0)} mcg`, vol:`${fmt(fentMl,2)} mL`, conc:`${String(fentConc).replace(".",",")} mcg/mL`, vial:fentVial,
+admin:`IV lento ${fentTempo}; evitar bolus rápido (rigidez torácica). Considerar diluição se volume pequeno.` };
+
+// ✅ MIDAZOLAM
+const midDose = getNum("midDose"); // mg/kg
+const midConcSel = safeText(document.getElementById("midConc").value);
+const midVial = safeText(document.getElementById("midVial").value);
+
+// concentração real: 1 mg/mL OU 5 mg/mL (as 3 apresentações são 5 mg/mL)
+const midConc = (midConcSel === "1") ? 1 : 5;
+
+let midMg = Math.min(peso * midDose, 5);
+let midMl = roundToStep(midMg / midConc, step);
+
+renderResult("midazolam", [
+`<span>${fmt(midMg,2)} mg</span>`,
+`<span>→ ${fmt(midMl,2)} mL</span>`,
+`<span class="smallmuted">(dose: ${String(midDose).replace(".",",")} mg/kg • conc: ${String(midConc).replace(".",",")} mg/mL • amp: ${midVial.replace("-", " (")})</span>`
+]);
+document.getElementById("midDil").innerText = dilutionHint(midMl);
+
+last.drugs.midazolam = { dose:`${fmt(midMg,2)} mg`, vol:`${fmt(midMl,2)} mL`, conc:`${String(midConc).replace(".",",")} mg/mL`, vial:midVial,
+admin:"IV bólus lento e titular; considerar diluição se volume pequeno." };
+
+// PROPOFOL
+const propoDose = getNum("propoDose");
+const propoConc = getNum("propoConc");
+const propoVial = safeText(document.getElementById("propoVial").value) + " mL";
+let propoMg = peso * propoDose;
+let propoMl = roundToStep(propoMg / propoConc, step);
+
+renderResult("propofol", [
+`<span>${fmt(propoMg,1)} mg</span>`,
+`<span>→ ${fmt(propoMl,2)} mL</span>`,
+`<span class="smallmuted">(dose: ${String(propoDose).replace(".",",")} mg/kg • conc: ${String(propoConc).replace(".",",")} mg/mL • frasco: ${propoVial})</span>`
+]);
+document.getElementById("propoDil").innerText = dilutionHint(propoMl);
+
+last.drugs.propofol = { dose:`${fmt(propoMg,1)} mg`, vol:`${fmt(propoMl,2)} mL`, conc:`${String(propoConc).replace(".",",")} mg/mL`, vial:propoVial,
+admin:"IV bólus lento/titular; atenção a hipotensão; considerar diluição se volume pequeno." };
+
+// ETOMIDATO
+const etoConc = getNum("etoConc");
+const etoVial = safeText(document.getElementById("etoVial").value) + " mL";
+let etoMg = Math.min(peso * 0.3, 20);
+let etoMl = roundToStep(etoMg / etoConc, step);
+
+renderResult("etomidato", [
+`<span>${fmt(etoMg,2)} mg</span>`,
+`<span>→ ${fmt(etoMl,2)} mL</span>`,
+`<span class="smallmuted">(conc: ${String(etoConc).replace(".",",")} mg/mL • amp: ${etoVial})</span>`
+]);
+document.getElementById("etoDil").innerText = dilutionHint(etoMl);
+
+last.drugs.etomidato = { dose:`${fmt(etoMg,2)} mg`, vol:`${fmt(etoMl,2)} mL`, conc:`${String(etoConc).replace(".",",")} mg/mL`, vial:etoVial,
+admin:"IV bólus lento; teto 20 mg; considerar diluição se volume pequeno." };
+
+// CETAMINA
+const ketDose = getNum("ketDose");
+const ketConc = getNum("ketConc");
+const ketVial = safeText(document.getElementById("ketVial").value) + " mL";
+let ketMg = Math.min(peso * ketDose, 100);
+let ketMl = roundToStep(ketMg / ketConc, step);
+
+renderResult("cetamina", [
+`<span>${fmt(ketMg,1)} mg</span>`,
+`<span>→ ${fmt(ketMl,2)} mL</span>`,
+`<span class="smallmuted">(dose: ${String(ketDose).replace(".",",")} mg/kg • conc: ${String(ketConc).replace(".",",")} mg/mL • amp: ${ketVial})</span>`
+]);
+document.getElementById("ketDil").innerText = dilutionHint(ketMl);
+
+last.drugs.cetamina = { dose:`${fmt(ketMg,1)} mg`, vol:`${fmt(ketMl,2)} mL`, conc:`${String(ketConc).replace(".",",")} mg/mL`, vial:ketVial,
+admin:"IV bólus lento; considerar diluição se volume pequeno." };
+
+// SUCCINILCOLINA
+const suxMode = safeText(document.getElementById("suxDoseMode").value);
+let suxMgPerKg;
+if (suxMode === "lte2") suxMgPerKg = 2.0;
+else if (suxMode === "gt10") suxMgPerKg = 1.0;
+else if (suxMode === "gt15") suxMgPerKg = 1.5;
+else {
+if (!isFinite(idade)) suxMgPerKg = 1.5;
+else suxMgPerKg = (idade <= 2) ? 2.0 : 1.5;
+}
+
+let suxMg = Math.min(peso * suxMgPerKg, 150);
+
+const suxConcSelect = safeText(document.getElementById("suxConcSelect").value);
+let suxConc = NaN;
+if (suxConcSelect === "custom") suxConc = getNum("suxConcCustom");
+else if (suxConcSelect === "") suxConc = NaN;
+else suxConc = parseFloat(suxConcSelect);
+
+if (isFinite(suxConc) && suxConc > 0) {
+let suxMl = roundToStep(suxMg / suxConc, step);
+renderResult("sux", [
+`<span>${fmt(suxMg,1)} mg</span>`,
+`<span>→ ${fmt(suxMl,2)} mL</span>`,
+`<span class="smallmuted">(dose: ${String(suxMgPerKg).replace(".",",")} mg/kg • conc: ${String(suxConc).replace(".",",")} mg/mL)</span>`
+]);
+document.getElementById("suxDil").innerText = dilutionHint(suxMl);
+
+last.drugs.succinilcolina = { dose:`${fmt(suxMg,1)} mg`, vol:`${fmt(suxMl,2)} mL`, conc:`${String(suxConc).replace(".",",")} mg/mL (pós-reconstituição)`, vial:"pó 100 mg",
+admin:"IV após sedativo (RSI). Conferir contraindicações e reconstituição." };
+} else {
+renderResult("sux", [
+`<span>${fmt(suxMg,1)} mg</span>`,
+`<span class="smallmuted">(dose: ${String(suxMgPerKg).replace(".",",")} mg/kg • informe conc. pós-reconstituição para mL)</span>`
+]);
+document.getElementById("suxDil").innerText = "";
+
+last.drugs.succinilcolina = { dose:`${fmt(suxMg,1)} mg`, vol:"—", conc:"pós-reconstituição (não informada)", vial:"pó 100 mg",
+admin:"IV após sedativo (RSI)." };
+}
+
+// ROCURÔNIO
+const rocuConc = getNum("rocuConc");
+const rocuVial = safeText(document.getElementById("rocuVial").value) + " mL";
+let rocuMg = Math.min(peso * 1.0, 100);
+let rocuMl = roundToStep(rocuMg / rocuConc, step);
+
+renderResult("rocu", [
+`<span>${fmt(rocuMg,1)} mg</span>`,
+`<span>→ ${fmt(rocuMl,2)} mL</span>`,
+`<span class="smallmuted">(conc: ${String(rocuConc).replace(".",",")} mg/mL • amp: ${rocuVial})</span>`
+]);
+document.getElementById("rocuDil").innerText = dilutionHint(rocuMl);
+
+last.drugs.rocuronio = { dose:`${fmt(rocuMg,1)} mg`, vol:`${fmt(rocuMl,2)} mL`, conc:`${String(rocuConc).replace(".",",")} mg/mL`, vial:rocuVial,
+admin:"IV após sedativo (RSI); considerar diluição se volume pequeno." };
+}
+
+/* Enable succ custom */
+document.getElementById("suxConcSelect").addEventListener("change", (e) => {
+const v = e.target.value;
+const inp = document.getElementById("suxConcCustom");
+if (v === "custom") { inp.disabled = false; inp.focus(); }
+else { inp.disabled = true; inp.value = ""; }
+});
+
+/* Summary + Clipboard */
+function gerarResumo(){
+const peso = getNum("peso");
+if (!last.calculated) {
+if (isFinite(peso) && peso > 0) calcular();
+else { alert("Informe o peso e clique em Calcular antes de gerar o resumo."); return; }
+}
+
+const idadeTxt = (last.patient.idadeAnos != null) ? `${fmt(last.patient.idadeAnos,1)} anos` : "—";
+const pesoTxt = `${fmt(last.patient.pesoKg,1)} kg`;
+
+const L = [];
+L.push("CALCULADORA DE SEQUÊNCIA RÁPIDA — PED PRESCREVE");
+L.push("Protocolo: Conservador (Atropina min 0,1 / máx 0,5 mg; Etomidato teto 20 mg)");
+L.push(`Paciente: Peso ${pesoTxt} | Idade ${idadeTxt}`);
+L.push("");
+L.push("1) PRÉ-MEDICAÇÃO");
+L.push(`• Atropina: ${last.drugs.atropina?.dose} (${last.drugs.atropina?.vol}) | ${last.drugs.atropina?.conc} | amp ${last.drugs.atropina?.vial}`);
+L.push(` - Admin: ${last.drugs.atropina?.admin}`);
+L.push(`• Lidocaína 2%: ${last.drugs.lidocaina?.dose} (${last.drugs.lidocaina?.vol}) | ${last.drugs.lidocaina?.conc} | amp ${last.drugs.lidocaina?.vial}`);
+L.push(` - Admin: ${last.drugs.lidocaina?.admin}`);
+L.push(`• Fentanil: ${last.drugs.fentanil?.dose} (${last.drugs.fentanil?.vol}) | ${last.drugs.fentanil?.conc} | amp ${last.drugs.fentanil?.vial}`);
+L.push(` - Admin: ${last.drugs.fentanil?.admin}`);
+L.push("");
+L.push("2) SEDAÇÃO / INDUÇÃO");
+L.push(`• Midazolam: ${last.drugs.midazolam?.dose} (${last.drugs.midazolam?.vol}) | ${last.drugs.midazolam?.conc} | amp ${last.drugs.midazolam?.vial}`);
+L.push(` - Admin: ${last.drugs.midazolam?.admin}`);
+L.push(`• Propofol: ${last.drugs.propofol?.dose} (${last.drugs.propofol?.vol}) | ${last.drugs.propofol?.conc} | frasco ${last.drugs.propofol?.vial}`);
+L.push(` - Admin: ${last.drugs.propofol?.admin}`);
+L.push(`• Etomidato: ${last.drugs.etomidato?.dose} (${last.drugs.etomidato?.vol}) | ${last.drugs.etomidato?.conc} | amp ${last.drugs.etomidato?.vial}`);
+L.push(` - Admin: ${last.drugs.etomidato?.admin}`);
+L.push(`• Cetamina: ${last.drugs.cetamina?.dose} (${last.drugs.cetamina?.vol}) | ${last.drugs.cetamina?.conc} | amp ${last.drugs.cetamina?.vial}`);
+L.push(` - Admin: ${last.drugs.cetamina?.admin}`);
+L.push("");
+L.push("3) BLOQUEIO NEUROMUSCULAR");
+L.push(`• Succinilcolina: ${last.drugs.succinilcolina?.dose} (${last.drugs.succinilcolina?.vol}) | ${last.drugs.succinilcolina?.conc}`);
+L.push(` - Admin: ${last.drugs.succinilcolina?.admin}`);
+L.push(`• Rocurônio: ${last.drugs.rocuronio?.dose} (${last.drugs.rocuronio?.vol}) | ${last.drugs.rocuronio?.conc} | amp ${last.drugs.rocuronio?.vial}`);
+L.push(` - Admin: ${last.drugs.rocuronio?.admin}`);
+L.push("");
+L.push("Observação: apoio de cálculo. Confirmar protocolo local e julgamento clínico.");
+L.push("Se volume <0,2 mL, considerar diluição para precisão (conforme protocolo local).");
+
+document.getElementById("resumoText").value = L.join("\n");
+abrirModal();
+}
+
+async function copiarResumo(){
+const txt = document.getElementById("resumoText").value;
+const toast = document.getElementById("toastOk");
+toast.style.display = "none";
+
+try{
+if (navigator.clipboard && window.isSecureContext) {
+await navigator.clipboard.writeText(txt);
+toast.style.display = "block";
+setTimeout(()=> toast.style.display="none", 2200);
+return;
+}
+} catch(e){}
+
+const ta = document.getElementById("resumoText");
+ta.focus();
+ta.select();
+document.execCommand("copy");
+toast.style.display = "block";
+setTimeout(()=> toast.style.display="none", 2200);
+}
+
+/* Modal */
+function abrirModal(){ document.getElementById("modalBackdrop").style.display = "flex"; }
+function fecharModal(){ document.getElementById("modalBackdrop").style.display = "none"; }
+function closeModalIfBackdrop(ev){
+if (ev.target && ev.target.id === "modalBackdrop") fecharModal();
+}
+</script>
+
+</body>
+</html>
